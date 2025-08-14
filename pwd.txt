@@ -1,0 +1,10 @@
+cbadmin
+Cbadmin1234
+
+
+rmdir /s /q mysql-data
+rmdir /s /q cloudbeaver-data
+
+
+
+CREATE DATABASE IF NOT EXISTS db_uniqlo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

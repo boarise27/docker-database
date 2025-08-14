@@ -1,0 +1,26 @@
+services:
+  mysql-db:
+    image: mysql
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql-data:/var/lib/mysql
+
+  cloudbeaver:
+    image: dbeaver/cloudbeaver:latest
+    container_name: cloudbeaver-community
+    restart: unless-stopped
+    ports:
+      - "8978:8978"
+    environment:
+      - CB_SERVER_NAME=CloudBeaver Community
+    volumes:
+      - ./cloudbeaver-data:/opt/cloudbeaver/workspace
+    depends_on:
+      - mysql-db
+
+      
